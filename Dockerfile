@@ -1,19 +1,24 @@
-# Use the custom base image from ECR
-FROM 123456789012.dkr.ecr.ca-central-1.amazonaws.com/nodejs-base:latest
+FROM 111376855663.dkr.ecr.ca-central-1.amazonaws.com/nodejs-base:latest
+RUN echo 'moving to file copy phase'
 
-# Copy app files some ttxt
-COPY . /app
+#Make directory to preserve application directory
+RUN mkdir -p /calculator/app
 
-WORKDIR /app
+# Set working directory
+WORKDIR /calculator/app
 
 # Install dependencies
+# Install app dependencies
+# A wildcard is used to ensure both package.json AND package-lock.json are copied
+# where available (npm@5+)
+COPY package*.json ./
+
 RUN npm install
 
-# Run tests (optional)
-RUN npm test
+# Bundle app source
+COPY *.js ./
 
-# Expose the app port
 EXPOSE 3000
 
-# Start the app
-CMD ["npm", "start"]
+#CMD [ "node", "index.js" ]
+ENTRYPOINT ["node", "index.js" ]
